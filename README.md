@@ -1,5 +1,7 @@
 # Weather Quant Bot
 
+**[Abrir o projeto completo](https://github.com/alexeller11/weather-quant-bot-simulador)** · [Experimentar o painel com dados fictícios e a prévia do Telegram](https://alexeller11.github.io/weather-quant-bot-simulador/) · [Baixar o ZIP](https://github.com/alexeller11/weather-quant-bot-simulador/archive/refs/heads/main.zip)
+
 **Será que uma previsão do tempo ajuda a identificar preços vantajosos em mercados de temperatura?**
 
 O Weather Quant Bot compara previsões meteorológicas com as cotações públicas da Polymarket. Quando encontra uma oportunidade, simula a compra pelas ofertas disponíveis e acompanha o contrato até a publicação do resultado oficial.
@@ -31,4 +33,4 @@ Uma estratégia pode acertar a maioria das previsões e ainda perder dinheiro. O
 
 ## Escopo da apresentação
 
-Este repositório contém a apresentação e os critérios de avaliação. O código, as configurações de execução e o histórico individual das operações permanecem privados. Os exemplos são ilustrativos. O estudo não oferece garantia de retorno ou recomendação de investimento.
+Este repositório contém a apresentação e os critérios de avaliação. O projeto completo tem uma edição pública independente com código, testes, integração opcional do Telegram e painel demonstrativo. Credenciais, configurações pessoais e registros individuais de operações permanecem privados. Os exemplos são ilustrativos. O estudo não oferece garantia de retorno ou recomendação de investimento.
