@@ -1,25 +1,34 @@
 # Weather Quant Bot
 
-**Como uma previsão de temperatura se compara ao preço de um mercado de previsão?** O Weather Quant Bot acompanha essa diferença com dados meteorológicos e cotações públicas da Polymarket. Ele registra decisões em uma carteira simulada para que seja possível conferir o que aconteceu depois.
+**Será que uma previsão do tempo ajuda a identificar preços vantajosos em mercados de temperatura?**
 
-## Um exemplo
+O Weather Quant Bot compara previsões meteorológicas com as cotações públicas da Polymarket. Quando encontra uma oportunidade, simula a compra pelas ofertas disponíveis e acompanha o contrato até a publicação do resultado oficial.
 
-Imagine um mercado que pergunta se a temperatura máxima em uma cidade chegará a 30 °C ou mais. O bot confere a data local e a estação indicada nas regras, estima a probabilidade do evento e consulta as ofertas disponíveis para os dois resultados.
+> **Experimento em andamento · Somente simulação**  
+> A primeira avaliação vai reunir 110 operações encerradas e verificadas da mesma versão. Todas as quantias são fictícias. O bot não envia ordens nem movimenta dinheiro.
 
-Se o preço mudar, faltar liquidez ou o limite de exposição já tiver sido atingido, o bot pode deixar a oportunidade passar. Quando simula uma entrada, registra o preço médio e a quantidade que as ofertas disponíveis permitiriam comprar.
+[Como funciona](docs/como-funciona.md) · [Como avaliar as 110 operações](docs/avaliacao.md)
 
-Depois do encerramento, o bot aguarda a confirmação oficial da Polymarket. Uma leitura de termômetro, sozinha, não determina o resultado da simulação.
+## Uma pergunta, duas decisões
 
-## Como interpretar o painel
+Imagine que um contrato pergunte se a máxima de amanhã em uma estação específica atingirá **30 °C ou mais**.
 
-| Estado | O que significa |
+1. **Qual é a chance de isso acontecer?** O bot confere a estação, a data local e a regra de arredondamento. Em seguida, compara a estimativa meteorológica com o preço do mercado.
+2. **Quanto custaria participar?** O bot verifica as ofertas, a quantidade disponível e as taxas. Mesmo se a previsão parecer boa, o preço pode consumir toda a vantagem estimada.
+
+O bot pode passar um ciclo inteiro sem registrar uma compra. Se houver entrada simulada, o resultado só entra na análise após a confirmação oficial do contrato.
+
+## O que queremos descobrir
+
+| Pergunta | Medida |
 | --- | --- |
-| Sem entrada | O bot pode estar ativo e ter recusado todas as oportunidades do ciclo. |
-| Aberta | A posição simulada ainda aguarda a resolução do contrato. |
-| Encerrada e verificada | O resultado foi conferido com a resolução publicada para aquele mercado. |
+| A simulação terminou com ganho ou perda? | Resultado líquido das 110 operações após custos. |
+| Quanto o resultado representa em relação ao valor usado? | Retorno sobre o volume simulado. |
+| As probabilidades foram mais precisas que o preço de mercado? | Erro de Brier nas mesmas resoluções. |
+| Os resultados se repetiram em diferentes condições? | Comparação entre cidades, datas e tipos de contrato. |
 
-## Limites
+Uma estratégia pode acertar a maioria das previsões e ainda perder dinheiro. O [exemplo com dez operações](docs/avaliacao.md#dez-operações-fictícias) mostra como isso acontece.
 
-O projeto é experimental. A simulação não envia ordens, não movimenta dinheiro e não garante o preço de uma execução real. Resultados antigos sem confirmação oficial devem ser analisados separadamente. Não há garantia de lucro nem de operação ininterrupta.
+## Escopo da apresentação
 
-Este repositório contém apenas a apresentação do projeto. O código, as credenciais e os registros de operações são privados.
+Este repositório contém a apresentação e os critérios de avaliação. O código, as configurações de execução e o histórico individual das operações permanecem privados. Os exemplos são ilustrativos. O estudo não oferece garantia de retorno ou recomendação de investimento.
